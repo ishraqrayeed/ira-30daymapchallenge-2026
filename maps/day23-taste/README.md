@@ -83,3 +83,30 @@ from the Pages package. The final review is recorded in `qa-review.json`.
 
 MapLibre GL JS 5.6.0, Turf 7.2.0 and Noto Sans Bengali are vendored with licenses.
 No previous challenge day is edited. **Not deployed.**
+
+## Static poster
+
+[Poster PNG](poster.png) · 2400 × 3000 pixels. The poster uses all 22 atlas stops and their original food icons. PrettyMaps
+draws OpenStreetMap streets, building
+footprints, the Buriganga relation, and the atlas pond polygons. The map uses UTM zone 46N and a 58°
+clockwise rotation. Its crop keeps the Buriganga and all venue labels in view.
+All 22 restaurant names use bold labels and red food icons. Short leaders mark the original
+coordinates where nearby badges were offset for legibility.
+
+To reproduce with Python 3.11, install the poster dependencies, then install
+PrettyMaps separately. Its upstream NumPy cap conflicts with the NumPy range of
+its plotter dependencies. The versions below are for its Matplotlib renderer.
+
+```sh
+python3.11 -m venv /tmp/day23-poster
+/tmp/day23-poster/bin/pip install -r maps/day23-taste/poster-requirements.txt
+/tmp/day23-poster/bin/pip install --no-deps prettymaps==1.4.2
+/tmp/day23-poster/bin/python maps/day23-taste/render_poster.py --pbf /path/to/bangladesh.osm.pbf
+```
+
+The streets, buildings, and the Buriganga use the [Geofabrik Bangladesh extract](https://download.geofabrik.de/asia/bangladesh.html)
+with replication timestamp `2026-11-21T21:20:51Z` and SHA-256
+`0bd06f4227aafc8b5366606043ef999f94757cb8541ca96a9d3c5a595b2dedcf`.
+A newer snapshot will reflect OSM edits. Pond geometry comes from the atlas
+snapshot described in [DATA_SOURCES.md](DATA_SOURCES.md). © OpenStreetMap
+contributors, [ODbL](https://www.openstreetmap.org/copyright).

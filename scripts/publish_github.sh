@@ -88,6 +88,10 @@ fi
 if [[ -f maps/day20-hexagons/outputs/clubs/dribbling-engraving.png ]]; then
   git add -- maps/day20-hexagons/outputs/clubs/dribbling-engraving.png
 fi
+# Day 23 publishes its downloadable poster.
+if [[ -f maps/day23-taste/poster.png ]]; then
+  git add -- maps/day23-taste/poster.png
+fi
 if ! git diff --cached --quiet; then
   git commit -m "$commit_message"
 fi

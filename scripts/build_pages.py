@@ -365,6 +365,24 @@ def package_day23(root: Path, destination: Path) -> None:
     print('Packaged Day 23 Old Dhaka culinary atlas')
 
 
+
+def package_day23_poster(root: Path, destination: Path) -> None:
+    source = root / 'maps/day23-taste'
+    target = destination / 'day23-taste'
+    files = {'poster.html': 'index.html', 'poster.png': 'poster.png'}
+    if not any((source / name).is_file() for name in files):
+        return
+    for name, output in files.items():
+        if not (source / name).is_file():
+            raise ValueError(f'Day 23 poster asset missing: {name}')
+        if target.is_symlink() or (target / output).is_symlink():
+            raise ValueError(f'Refusing to overwrite a Day 23 symlink: {output}')
+    target.mkdir(parents=True, exist_ok=True)
+    for name, output in files.items():
+        shutil.copyfile(source / name, target / output)
+    print('Packaged Day 23 Old Dhaka poster')
+
+
 DAY12_FILES = ('map.html', 'app.js', 'core.js', 'particles.js', 'style.css',
                'README.md', 'DATA_SOURCES.md', 'qa-review.json',
                'data/transmission.geojson', 'data/context.geojson',
@@ -754,7 +772,7 @@ def build(root: Path = ROOT, destination: Path | None = None) -> Path:
     package_day15(root, destination)
     package_day14(root, destination)
     package_day13(root, destination)
-    # Day 23 remains a source-only draft; this release publishes Day 13.
+    package_day23_poster(root, destination)
     package_day12(root, destination)
     package_day11(root, destination)
     package_day10(root, destination)

@@ -213,3 +213,11 @@ a Greenwich-centered Mercator map to a globe and back to a Pacific-centered map.
 
 [Open the story](https://ishraqrayeed.github.io/ira-30daymapchallenge-2026/day22-projection/) ·
 [Sources and methods](maps/day22-projections/README.md)
+
+
+## Day 23 — Taste
+
+**A Taste of Old Dhaka** maps 22 food destinations along the Buriganga in Puran Dhaka.
+
+[View the poster](https://ishraqrayeed.github.io/ira-30daymapchallenge-2026/day23-taste/) ·
+[Sources and methods](maps/day23-taste/README.md#static-poster)
