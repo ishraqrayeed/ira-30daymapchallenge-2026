@@ -130,6 +130,29 @@ def package_day20(root: Path, destination: Path) -> None:
     print('Packaged Day 20 interactive soccer club atlas')
 
 
+def package_day21(root: Path, destination: Path) -> None:
+    """Package the ferry replay and its local browser assets."""
+    source = root / 'maps/day21-openstreetmap'
+    if not (source / 'map.html').is_file():
+        return
+    target = destination / 'day21-openstreetmap'
+    files = ('map.html', 'app.js', 'replay.mjs', 'style.css', 'README.md', 'map.qa.json',
+             'assets/replay.json', 'assets/land.geojson', 'assets/streets.geojson', 'assets/routes.geojson',
+             'vendor/maplibre-gl.js', 'vendor/maplibre-gl.css', 'vendor/MAPLIBRE-LICENSE.txt',
+             'vendor/barlow-regular.ttf', 'vendor/barlow-condensed-bold.ttf', 'vendor/BARLOW-OFL.txt')
+    for name in files:
+        relative = Path('index.html' if name == 'map.html' else name)
+        if not (source / name).is_file():
+            raise ValueError(f'Day 21 asset missing: {name}')
+        if any((target / part).is_symlink() for part in (relative, *relative.parents)):
+            raise ValueError(f'Refusing to overwrite a Day 21 symlink: {name}')
+    for name in files:
+        output = target / ('index.html' if name == 'map.html' else name)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source / name, output)
+    print('Packaged Day 21 NYC Ferry replay')
+
+
 def package_day18(root: Path, destination: Path) -> None:
     """Package the corridor experience and processed assets for static hosting."""
     source = root / 'day18-null'
@@ -692,6 +715,7 @@ def build(root: Path = ROOT, destination: Path | None = None) -> Path:
             target9.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source9 / name, target9)
         print('Packaged Day 9 Cesium landscape and processed GIS layers')
+    package_day21(root, destination)
     package_day20(root, destination)
     package_day19(root, destination)
     package_day18(root, destination)

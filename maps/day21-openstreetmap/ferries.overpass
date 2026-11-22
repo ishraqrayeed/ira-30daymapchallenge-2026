@@ -1,0 +1,7 @@
+[out:json][timeout:25];
+(
+  way[route=ferry](40.69,-74.03,40.80,-73.90);
+  rel[route=ferry](40.69,-74.03,40.80,-73.90);
+  nwr[amenity=ferry_terminal](40.69,-74.03,40.80,-73.90);
+);
+out geom;

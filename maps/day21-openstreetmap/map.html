@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="A scheduled weekday replay of New York City's East River and Astoria ferries.">
+  <link rel="icon" href="data:,">
+  <title>New York by Ferry</title>
+  <link rel="stylesheet" href="vendor/maplibre-gl.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="vendor/maplibre-gl.js" defer></script>
+  <script src="app.js" type="module"></script>
+</head>
+<body>
+  <main>
+    <div id="map" aria-label="Map of NYC Ferry service on the East River"></div>
+    <canvas id="fleet" aria-hidden="true"></canvas>
+    <header class="ticket">
+      <div class="ticket-title">
+        <h1>New York <em>by Ferry</em></h1>
+        <p id="service-date">Loading schedule…</p>
+      </div>
+      <div class="ticket-status">
+        <div class="clock"><time id="clock">–:–</time> <span>NYC</span></div>
+        <div class="count"><output id="count">–</output><span>Scheduled trips<br>in progress</span></div>
+      </div>
+    </header>
+    <section class="dock" aria-label="Replay controls">
+      <div class="legend" aria-label="Route colors">
+        <span><i class="east"></i>East River</span>
+        <span><i class="astoria"></i>Astoria</span>
+      </div>
+      <div class="controls">
+        <button id="play" type="button" disabled aria-label="Play replay">
+          <span id="play-icon" aria-hidden="true"></span><span id="play-text">Play</span>
+        </button>
+        <div class="timeline">
+          <label class="sr-only" for="timeline">NYC service time</label>
+          <input type="range" id="timeline" min="0" max="1" value="0" step="1" disabled>
+          <div class="range-ends"><span id="start">–</span><span id="end">–</span></div>
+        </div>
+      </div>
+      <p class="caption" id="caption">Boat positions estimated from the timetable.</p>
+    </section>
+    <footer class="credits">
+      <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://www.ferry.nyc/developer-tools/">NYC Ferry schedule</a>
+    </footer>
+  </main>
+</body>
+</html>
