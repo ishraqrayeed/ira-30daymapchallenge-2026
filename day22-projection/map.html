@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf6ec">
+  <meta name="description" content="Aydin finds two pieces of Russia on a world map. Turn the map into a globe and see how they fit together.">
+  <title>Baba, Wait… There’s Another Russia! · Day 22</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./vendor/d3-array.min.js"></script>
+  <script defer src="./vendor/d3-geo.min.js"></script>
+  <script type="module" src="./story.mjs"></script>
+</head>
+<body>
+  <main class="book" data-scene="discovery">
+    <header class="masthead">
+      <a class="series" href="../">30 Day Map Challenge</a>
+      <span>Day 22 · Projection</span>
+    </header>
+    <header class="chapter">
+      <h1 id="title" tabindex="-1">Baba, Wait…<br><em>There’s Another Russia!</em></h1>
+      <p id="caption">Explaining the Mercator Projection to a Toddler</p>
+    </header>
+    <figure class="illustration" aria-label="Geographic illustration">
+      <svg id="flat" role="img" aria-label="World map with Russia in coral at both edges" viewBox="0 0 1000 600">
+        <path id="ocean" fill="#BBDCE8"></path>
+        <path id="land" fill="#F4E9CF"></path>
+        <path id="russia" fill="#E97764"></path>
+      </svg>
+      <div id="globe" role="group" tabindex="-1" aria-label="Globe. Drag or use the arrow keys to turn it." hidden></div>
+      <svg id="ink" aria-hidden="true" viewBox="0 0 1000 600">
+        <g id="discovery-ink">
+          <text x="118" y="230">Here?</text>
+          <path d="M111 214C69 212 33 193 17 143m-2 13 2-13 12 6"/>
+          <text x="719" y="245">And here?</text>
+          <path d="M798 221C806 196 816 183 828 151m-13 7 13-7 3 14"/>
+        </g>
+      </svg>
+      <p id="message" class="map-message" role="status">Opening the map…</p>
+    </figure>
+    <nav class="actions" aria-label="Story controls">
+      <button id="advance" disabled>Make the Earth Round! 🌎</button>
+      <div class="secondary">
+        <button id="replay" hidden>Replay</button>
+      </div>
+    </nav>
+    <footer class="colophon">
+      <a href="https://www.naturalearthdata.com/about/terms-of-use/">Map data · Natural Earth</a>
+    </footer>
+    <noscript><p>This story needs JavaScript to turn the map into a globe.</p></noscript>
+  </main>
+</body>
+</html>

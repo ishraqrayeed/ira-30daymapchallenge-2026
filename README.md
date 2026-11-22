@@ -205,3 +205,11 @@ across all 50 states and D.C. Select a hex to see the clubs listed there.
 
 [Open the atlas](https://ishraqrayeed.github.io/ira-30daymapchallenge-2026/day20-hexagons/) ·
 [Data and methods](maps/day20-hexagons/CLUBS.md)
+
+## Day 22 — Projection
+
+**Baba, Wait… There’s Another Russia!** follows Aydin’s discovery from
+a Greenwich-centered Mercator map to a globe and back to a Pacific-centered map.
+
+[Open the story](https://ishraqrayeed.github.io/ira-30daymapchallenge-2026/day22-projection/) ·
+[Sources and methods](maps/day22-projections/README.md)

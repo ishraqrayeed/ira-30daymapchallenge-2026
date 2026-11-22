@@ -130,6 +130,35 @@ def package_day20(root: Path, destination: Path) -> None:
     print('Packaged Day 20 interactive soccer club atlas')
 
 
+def package_day22(root: Path, destination: Path) -> None:
+    """Package the projection story and its local geographic assets."""
+    source = root / 'day22-projection'
+    if not (source / 'map.html').is_file():
+        return
+    target = destination / 'day22-projection'
+    files = ('map.html', 'style.css', 'story.mjs', 'globe.mjs',
+             'geography/land.geojson', 'geography/russia.geojson',
+             'vendor/d3-array.min.js', 'vendor/d3-array-LICENSE.txt',
+             'vendor/d3-geo.min.js', 'vendor/d3-geo-LICENSE.txt',
+             'vendor/bricolage.woff2', 'vendor/bricolage-LICENSE.txt',
+             'vendor/three.module.js', 'vendor/THREE-LICENSE.txt')
+    for name in files:
+        relative = Path('index.html' if name == 'map.html' else name)
+        if not (source / name).is_file():
+            raise ValueError(f'Day 22 asset missing: {name}')
+        if any((target / part).is_symlink() for part in (relative, *relative.parents)):
+            raise ValueError(f'Refusing to overwrite a Day 22 symlink: {name}')
+    for name in files:
+        output = target / ('index.html' if name == 'map.html' else name)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source / name, output)
+    report = target / 'README.md'
+    if report.is_symlink():
+        raise ValueError('Refusing to overwrite the Day 22 README symlink')
+    shutil.copyfile(root / 'maps/day22-projections/README.md', report)
+    print('Packaged Day 22 interactive projection story')
+
+
 def package_day21(root: Path, destination: Path) -> None:
     """Package the ferry replay and its local browser assets."""
     source = root / 'maps/day21-openstreetmap'
@@ -715,6 +744,7 @@ def build(root: Path = ROOT, destination: Path | None = None) -> Path:
             target9.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source9 / name, target9)
         print('Packaged Day 9 Cesium landscape and processed GIS layers')
+    package_day22(root, destination)
     package_day21(root, destination)
     package_day20(root, destination)
     package_day19(root, destination)
