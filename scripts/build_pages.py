@@ -398,6 +398,54 @@ def package_day24(root: Path, destination: Path) -> None:
     print("Packaged Day 24 Golden Web, 4K poster and cinematic video")
 
 
+def package_day25(root: Path, destination: Path) -> None:
+    """Package the self-contained Day 25 map and its methods."""
+    source = root / "maps/day25-is-this-a-map"
+    if not (source / "index.html").is_file():
+        return
+
+    archive = source / "archive/openwizardmap"
+    manifest = json.loads((archive / "data/processed/manifest.json").read_text())
+    archived_files = (
+        "index.html", "map.js", "styles/map.css", "README.md",
+        "vendor/maplibre-gl.js", "vendor/maplibre-gl.css", "vendor/MAPLIBRE-LICENSE.txt",
+        "vendor/noto.ttf", "vendor/NOTO-OFL.txt", "vendor/glyphs/Noto Sans Regular/0-255.pbf",
+        "data/sketch.txt", "data/processed/manifest.json",
+        "output/openwizardmap.png", "output/openwizardmap-linkedin.png", "output/openwizardmap.pdf",
+        *(f"data/processed/{layer}.geojson" for layer in manifest["layers"]),
+    )
+    files = (
+        "index.html", "main.js", "timeline.js", "styles/clock.css", "README.md",
+        "vendor/three.module.min.js", "vendor/three.core.min.js", "vendor/THREE-LICENSE.txt",
+        "assets/fonts/noto.ttf", "assets/fonts/NOTO-OFL.txt", "assets/fonts/PLAYFAIR-OFL.txt",
+        "assets/fonts/im-fell-regular.ttf", "assets/fonts/im-fell-italic.ttf", "assets/fonts/IM-FELL-OFL.txt",
+        "assets/fonts/eb-garamond.ttf", "assets/fonts/eb-garamond-italic.ttf", "assets/fonts/EB-GARAMOND-OFL.txt",
+        "assets/models/weasley-clock.blend", "assets/textures/clock-proof.png",
+        "assets/textures/clock-body.png",
+        "assets/textures/weasley-cameos.png", "assets/textures/paper-grain.png",
+        "output/weasley-clock-poster.png", "output/weasley-clock-poster.pdf",
+        "output/weasley-clock-linkedin.png", "output/weasley-clock-animation.mp4",
+        "output/weasley-clock-linkedin.mp4",
+        *(f"data/processed/{name}" for name in (
+            "atlas.json", "clock_events.json", "clock_states.json", "simulation_metadata.json",
+            "family_positions.csv", "geofences.geojson", "hazards.geojson", "locations.geojson", "trajectories.geojson",
+        )),
+        *(f"archive/openwizardmap/{name}" for name in archived_files),
+    )
+    target = destination / "day25-is-this-a-map"
+    for name in files:
+        relative = Path(name)
+        if not (source / relative).is_file():
+            raise ValueError(f"Day 25 asset missing: {name}")
+        if any((target / part).is_symlink() for part in (relative, *relative.parents)):
+            raise ValueError(f"Refusing to overwrite a Day 25 symlink: {name}")
+    for name in files:
+        output = target / name
+        output.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source / name, output)
+    print("Packaged the Day 25 Weasley clock and OpenWizardMap archive")
+
+
 def package_day23_poster(root: Path, destination: Path) -> None:
     source = root / 'maps/day23-taste'
     target = destination / 'day23-taste'
@@ -806,6 +854,7 @@ def build(root: Path = ROOT, destination: Path | None = None) -> Path:
     package_day13(root, destination)
     package_day23_poster(root, destination)
     package_day24(root, destination)
+    package_day25(root, destination)
     package_day12(root, destination)
     package_day11(root, destination)
     package_day10(root, destination)

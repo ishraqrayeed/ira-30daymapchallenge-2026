@@ -1,0 +1,39 @@
+{
+  "bounds": [
+    [
+      -0.035357689582944364,
+      -0.048185626160069814
+    ],
+    [
+      0.026087075850830903,
+      0.01584628140985244
+    ]
+  ],
+  "layers": {
+    "buildings": 28,
+    "greenhouses": 1,
+    "water": 4,
+    "woodland": 3,
+    "grassland": 7,
+    "gardens": 1,
+    "sports": 2,
+    "courtyards": 6,
+    "roads": 1,
+    "footpaths": 29,
+    "bridges": 6,
+    "waterways": 7,
+    "walls": 3,
+    "building_lines": 6,
+    "poi": 2,
+    "places": 16
+  },
+  "repaired_sketch_rows": [],
+  "checked_junctions": [
+    "castle approach",
+    "south exit bridge",
+    "south trail",
+    "north trail junction",
+    "north approach bridge",
+    "north stream confluence"
+  ]
+}

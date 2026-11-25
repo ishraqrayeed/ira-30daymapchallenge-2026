@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How Did the Weasley Clock Work? · Day 25</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles/clock.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <main id="exhibit">
+    <header class="masthead">
+      <p class="eyebrow">30 DAY MAP CHALLENGE · DAY 25 · IS THIS A MAP?</p>
+      <h1>How Did the Weasley Clock Work?</h1>
+      <p class="subtitle">A Simple Spatial Join.</p>
+    </header>
+    <div class="pair">
+      <section class="instrument" aria-labelledby="instrument-heading">
+        <h2 class="caption" id="instrument-heading">The Weasley Clock</h2>
+        <div class="clock-stage"><div class="instrument-face" id="instrument-face">
+          <img class="body-render" src="assets/textures/clock-body.png" alt="An original antique walnut-and-brass clock with eight engraved location categories">
+          <div class="hand-view" id="hand-view" aria-hidden="true"></div>
+        </div></div>
+      </section>
+      <section class="atlas" aria-labelledby="atlas-heading">
+        <h2 class="caption" id="atlas-heading">The Wizarding World</h2>
+        <div class="map-stage"><div class="atlas-sheet">
+        <svg id="atlas-map" viewBox="0 0 620 521.2935" role="img" aria-label="Map of seven magical domains from the Scottish Highlands to Egypt"></svg>
+        <p id="incident" class="incident" role="status"></p>
+        </div></div>
+      </section>
+    </div>
+    <section class="reading" aria-label="Shared simulation timeline">
+      <div class="reading-content">
+        <p class="clock-time"><time id="clock-time">00:00</time><span>GMT · 16 FEB 1995</span></p>
+        <p class="method" id="method">Magical whereabouts × Magical domains = The Weasley Clock</p>
+      </div>
+      <div class="transport" aria-label="Playback controls">
+        <button id="play" type="button">Play</button>
+        <button id="restart" type="button">Replay</button>
+        <input id="scrub" type="range" min="0" max="1439" value="751" aria-label="Scrub through the simulated day">
+        <button id="open-notes" type="button">Notes</button>
+        <label class="speed">Speed <select id="speed" aria-label="Playback speed"><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+      </div>
+      <p id="error" role="alert" hidden></p>
+    </section>
+  </main>
+  <dialog class="notes" id="atlas-notes" aria-labelledby="notes-title">
+    <h2 id="notes-title">Notes from the atlas</h2>
+    <form method="dialog"><button type="submit">Close</button></form>
+    <p>People often wonder how Molly Weasley’s clock knows where everyone is. The clock knows our whereabouts and our places have boundaries. Put the two together and the hands know where to turn.</p>
+    <p>Gold rings mark magical domains. The map enlarges these symbols and the crimson danger area for legibility.<br>An imaginative GIS interpretation of the Weasley clock using simulated family whereabouts, geographic boundaries, and spatial joins.</p>
+    <p><a href="README.md">Sources &amp; methods</a> <span aria-hidden="true">·</span> <a href="archive/openwizardmap/">OpenWizardMap archive</a></p>
+  </dialog>
+</body>
+</html>

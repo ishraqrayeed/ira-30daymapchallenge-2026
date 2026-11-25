@@ -229,3 +229,13 @@ a Greenwich-centered Mercator map to a globe and back to a Pacific-centered map.
 
 [Open the map](https://ishraqrayeed.github.io/ira-30daymapchallenge-2026/day24-network/) ·
 [Data, methods and 4K poster](maps/day24-network/README.md)
+
+## Day 25 — Is This a Map?
+
+**How Did the Weasley Clock Work? A Simple Spatial Join.** A fictional day
+on a wizarding atlas and a synchronized clock with nine independently moving
+hands.
+
+[Explore the clock](https://ishraqrayeed.github.io/ira-30daymapchallenge-2026/day25-is-this-a-map/) ·
+[Sources and methods](maps/day25-is-this-a-map/README.md) ·
+[OpenWizardMap archive](maps/day25-is-this-a-map/archive/openwizardmap/README.md)
