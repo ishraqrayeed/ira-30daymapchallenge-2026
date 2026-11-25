@@ -221,3 +221,11 @@ a Greenwich-centered Mercator map to a globe and back to a Pacific-centered map.
 
 [View the poster](https://ishraqrayeed.github.io/ira-30daymapchallenge-2026/day23-taste/) ·
 [Sources and methods](maps/day23-taste/README.md#static-poster)
+
+## Day 24 — Network
+
+**The Geometry of Glory** traces Lionel Messi’s passes, shots, and goals in the
+2022 World Cup final against France on one interactive pitch.
+
+[Open the map](https://ishraqrayeed.github.io/ira-30daymapchallenge-2026/day24-network/) ·
+[Data, methods and 4K poster](maps/day24-network/README.md)

@@ -366,6 +366,38 @@ def package_day23(root: Path, destination: Path) -> None:
 
 
 
+def package_day24(root: Path, destination: Path) -> None:
+    """Package the Day 24 analysis and artwork; source events load from StatsBomb."""
+    source = root / "maps/day24-network"
+    if not (source / "map.html").is_file():
+        return
+    report = json.loads((source / "data/validation.json").read_text())
+    if not report["passed"] or report["match"]["stage"] != "Final":
+        raise ValueError("Day 24 final validation failed")
+
+    target = destination / "day24-network"
+    files = (
+        "map.html", "style.css", "main.js", "scene.js", "data.js", "timeline.js", "poster.png",
+        "the-geometry-of-glory.mp4", "README.md",
+        "data/validation.json", "vendor/statsbomb.svg", "vendor/three.module.min.js",
+        "vendor/three.core.min.js", "vendor/OrbitControls.js", "vendor/THREE-LICENSE.txt",
+        "fonts/bodoni-moda-latin-wght-normal.woff2", "fonts/manrope-latin-wght-normal.woff2",
+        "fonts/BODONI-OFL.txt", "fonts/MANROPE-OFL.txt",
+        "fonts/playfair-display-latin-700-normal.woff2", "fonts/PLAYFAIR-OFL.txt",
+    )
+    for name in files:
+        relative = Path("index.html" if name == "map.html" else name)
+        if not (source / name).is_file():
+            raise ValueError(f"Day 24 asset missing: {name}")
+        if any((target / part).is_symlink() for part in (relative, *relative.parents)):
+            raise ValueError(f"Refusing to overwrite a Day 24 symlink: {name}")
+    for name in files:
+        output = target / ("index.html" if name == "map.html" else name)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source / name, output)
+    print("Packaged Day 24 Golden Web, 4K poster and cinematic video")
+
+
 def package_day23_poster(root: Path, destination: Path) -> None:
     source = root / 'maps/day23-taste'
     target = destination / 'day23-taste'
@@ -773,6 +805,7 @@ def build(root: Path = ROOT, destination: Path | None = None) -> Path:
     package_day14(root, destination)
     package_day13(root, destination)
     package_day23_poster(root, destination)
+    package_day24(root, destination)
     package_day12(root, destination)
     package_day11(root, destination)
     package_day10(root, destination)

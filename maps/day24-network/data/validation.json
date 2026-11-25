@@ -1,0 +1,293 @@
+{
+  "passed": true,
+  "revision": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+  "competition_id": 43,
+  "season_id": 106,
+  "team_id": 779,
+  "player_id": 5503,
+  "raw_sha256": {
+    "competitions.json": "e6cd42f5d8956d6aa30fb917ce8d4c3b3df1879a93f02f8feba820930a6971fa",
+    "matches/43/106.json": "b9d7516dc9919a825f04c204ca85487958c8a2431e84140a48e944934661efc7",
+    "events/3869685.json": "a0b0036d50c10a4c8879d1ee9f24a7502ec2cfb264a61951c8d500dfc897ec35"
+  },
+  "match": {
+    "match_id": 3869685,
+    "opponent": "France",
+    "date": "2022-12-18",
+    "stage": "Final",
+    "score": [
+      3,
+      3
+    ],
+    "penalties": [
+      4,
+      2
+    ]
+  },
+  "outcomes": {
+    "Absent (completed)": 49,
+    "Incomplete": 10,
+    "Pass Offside": 1
+  },
+  "summary": {
+    "attempted": 60,
+    "completed": 49,
+    "completion_pct": 81.7,
+    "progressive": 14,
+    "shot_assists": 2,
+    "goal_assists": 0,
+    "connections": [
+      {
+        "player_id": 7797,
+        "name": "Rodrigo Javier De Paul",
+        "surname": "De Paul",
+        "count": 12
+      },
+      {
+        "player_id": 38718,
+        "name": "Enzo Fernandez",
+        "surname": "Fernández",
+        "count": 8
+      },
+      {
+        "player_id": 27886,
+        "name": "Alexis Mac Allister",
+        "surname": "Mac Allister",
+        "count": 6
+      },
+      {
+        "player_id": 2995,
+        "name": "Ángel Fabián Di María Hernández",
+        "surname": "Di María",
+        "count": 5
+      },
+      {
+        "player_id": 29560,
+        "name": "Julián Álvarez",
+        "surname": "Álvarez",
+        "count": 5
+      },
+      {
+        "player_id": 29201,
+        "name": "Nahuel Molina Lucero",
+        "surname": "Molina",
+        "count": 5
+      },
+      {
+        "player_id": 20572,
+        "name": "Cristian Gabriel Romero",
+        "surname": "Romero",
+        "count": 2
+      },
+      {
+        "player_id": 19597,
+        "name": "Marcos Javier Acuña",
+        "surname": "Acuña",
+        "count": 2
+      },
+      {
+        "player_id": 28263,
+        "name": "Gonzalo Ariel Montiel",
+        "surname": "Montiel",
+        "count": 2
+      },
+      {
+        "player_id": 3090,
+        "name": "Nicolás Hernán Otamendi",
+        "surname": "Otamendi",
+        "count": 1
+      },
+      {
+        "player_id": 11456,
+        "name": "Lautaro Javier Martínez",
+        "surname": "Martínez",
+        "count": 1
+      }
+    ]
+  },
+  "shots": {
+    "match": 5,
+    "goals": 2,
+    "shootout": 1
+  },
+  "score_events": [
+    {
+      "team": "Argentina",
+      "period": 1,
+      "timestamp": "00:22:24.114",
+      "minute": 22,
+      "event_index": 771,
+      "goal": true
+    },
+    {
+      "team": "Argentina",
+      "period": 1,
+      "timestamp": "00:35:22.647",
+      "minute": 35,
+      "event_index": 1178,
+      "goal": true
+    },
+    {
+      "team": "France",
+      "period": 2,
+      "timestamp": "00:34:24.975",
+      "minute": 79,
+      "event_index": 2928,
+      "goal": true
+    },
+    {
+      "team": "France",
+      "period": 2,
+      "timestamp": "00:35:59.025",
+      "minute": 80,
+      "event_index": 2987,
+      "goal": true
+    },
+    {
+      "team": "Argentina",
+      "period": 4,
+      "timestamp": "00:02:58.079",
+      "minute": 107,
+      "event_index": 4070,
+      "goal": true
+    },
+    {
+      "team": "France",
+      "period": 4,
+      "timestamp": "00:12:05.189",
+      "minute": 117,
+      "event_index": 4203,
+      "goal": true
+    },
+    {
+      "team": "France",
+      "period": 5,
+      "timestamp": "00:00:13.386",
+      "minute": 120,
+      "event_index": 4389,
+      "goal": true
+    },
+    {
+      "team": "Argentina",
+      "period": 5,
+      "timestamp": "00:01:02.191",
+      "minute": 121,
+      "event_index": 4391,
+      "goal": true
+    },
+    {
+      "team": "France",
+      "period": 5,
+      "timestamp": "00:01:42.023",
+      "minute": 121,
+      "event_index": 4393,
+      "goal": false
+    },
+    {
+      "team": "Argentina",
+      "period": 5,
+      "timestamp": "00:02:27.184",
+      "minute": 122,
+      "event_index": 4395,
+      "goal": true
+    },
+    {
+      "team": "France",
+      "period": 5,
+      "timestamp": "00:03:29.289",
+      "minute": 123,
+      "event_index": 4397,
+      "goal": false
+    },
+    {
+      "team": "Argentina",
+      "period": 5,
+      "timestamp": "00:04:16.722",
+      "minute": 124,
+      "event_index": 4399,
+      "goal": true
+    },
+    {
+      "team": "France",
+      "period": 5,
+      "timestamp": "00:05:09.782",
+      "minute": 125,
+      "event_index": 4402,
+      "goal": true
+    },
+    {
+      "team": "Argentina",
+      "period": 5,
+      "timestamp": "00:05:57.883",
+      "minute": 125,
+      "event_index": 4404,
+      "goal": true
+    }
+  ],
+  "linked_receipts_verified": 54,
+  "shootout_passes_excluded": 0,
+  "playing_period_attempts": {
+    "1": 24,
+    "2": 25,
+    "3": 6,
+    "4": 5
+  },
+  "argentina_shot_median_x_by_period": {
+    "1": 101.15,
+    "2": 101.1,
+    "3": 101.65,
+    "4": 112.6
+  },
+  "render_categories": {
+    "2": 14,
+    "1": 33,
+    "0": 11,
+    "3": 2
+  },
+  "coordinate_samples": [
+    {
+      "source": [
+        [
+          0,
+          0
+        ],
+        [
+          120,
+          80
+        ]
+      ],
+      "scene_xz": [
+        [
+          -52.5,
+          -34
+        ],
+        [
+          52.5,
+          34
+        ]
+      ]
+    },
+    {
+      "source": [
+        [
+          60,
+          40
+        ],
+        [
+          120,
+          40
+        ]
+      ],
+      "scene_xz": [
+        [
+          0,
+          0
+        ],
+        [
+          52.5,
+          0
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B1824">
+  <meta name="description" content="Every recorded Lionel Messi pass, shot, and goal in the 2022 World Cup final, traced on one interactive pitch.">
+  <title>The Geometry of Glory · 30DayMapChallenge</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The Geometry of Glory">
+  <meta property="og:description" content="Every pass. One final. A lifetime of waiting. Lionel Messi in the 2022 World Cup final.">
+  <meta property="og:url" content="https://ishraqrayeed.github.io/ira-30daymapchallenge-2026/day24-network/">
+  <meta property="og:image" content="https://ishraqrayeed.github.io/ira-30daymapchallenge-2026/day24-network/poster.png">
+  <meta property="og:image:alt" content="The Geometry of Glory poster with Messi’s passing network and the final score.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+  <main class="exhibit" aria-labelledby="title">
+    <nav class="masthead" aria-label="Project">
+      <a class="portfolio" href="../">30DayMapChallenge</a>
+      <span>Day 24 <i></i> Network</span>
+    </nav>
+    <header class="heading">
+      <p class="context">Argentina <i></i> Qatar 2022</p>
+      <h1 id="title">The Geometry of <span>Glory</span></h1>
+      <p class="subtitle">Every Pass. One Final. A Lifetime of Waiting.</p>
+      <p class="match-line">Lionel Messi <i></i> World Cup Final <i></i> December 18, 2022</p>
+    </header>
+    <figure class="stage" aria-label="Interactive pitch of Messi’s passes and shots" aria-describedby="description">
+      <div id="canvas" tabindex="0" aria-label="Zoom the pitch with the scroll wheel, pinch, or plus and minus keys"></div>
+      <div class="attack" aria-hidden="true" hidden><span>Attacking direction</span></div>
+      <svg class="goal-labels" aria-hidden="true" hidden>
+        <g><path/><text>23′ — PENALTY</text></g>
+        <g><path/><text>108′ — GOAL</text></g>
+      </svg>
+      <div id="tooltip" role="tooltip" hidden></div>
+      <img class="fallback" alt="The finished Golden Web poster of Messi’s passes and shots in the 2022 World Cup final." hidden>
+      <p class="message" role="status" hidden></p>
+      <figcaption class="sr-only" id="description">The pitch shows every recorded pass and shot by Lionel Messi in the 2022 World Cup final against France, including extra time. Each straight connection joins the recorded origin and destination of one event. The animation compresses time, and shows Messi’s shootout penalty separately.</figcaption>
+    </figure>
+    <section class="scoreboard" aria-label="Match score" hidden>
+      <h2>World Cup Final</h2>
+      <div class="team-score"><svg viewBox="0 0 24 16" aria-hidden="true"><path fill="#74acdf" d="M0 0h24v16H0z"/><path fill="#fff" d="M0 5.33h24v5.34H0z"/><path stroke="#a86d24" stroke-width=".3" fill="#f6b849" d="m12 5.8.5 1.18 1.06-.54-.49 1.08 1.13.48-1.13.48.49 1.08-1.06-.54-.5 1.18-.5-1.18-1.06.54.49-1.08L9.8 8l1.13-.48-.49-1.08 1.06.54z"/><circle fill="#f6b849" stroke="#a86d24" stroke-width=".25" cx="12" cy="8" r=".85"/></svg><span>Argentina</span><strong id="arg-score">0</strong></div>
+      <div class="team-score"><svg viewBox="0 0 24 16" aria-hidden="true"><path fill="#002395" d="M0 0h8v16H0z"/><path fill="#fff" d="M8 0h8v16H8z"/><path fill="#ed2939" d="M16 0h8v16h-8z"/></svg><span>France</span><strong id="fra-score">0</strong></div>
+      <p id="clock">00:00</p>
+      <p id="phase">First half</p>
+    </section>
+    <section class="connections" aria-labelledby="connection-title" hidden>
+      <h2 id="connection-title">Passing Connections</h2>
+      <p>Top completed-pass recipients</p>
+      <ol id="recipients"></ol>
+    </section>
+    <div class="announcement" hidden><strong id="goal-title"></strong><span id="goal-line"></span></div>
+    <div class="scene-key legend" aria-label="Event legend">
+      <span><b class="gold"></b>Completed pass</span>
+      <span><b class="champagne"></b>Progressive pass</span>
+      <span><b class="coral"></b>Unsuccessful pass</span>
+      <span><b class="assist"></b>Shot assist</span>
+      <span><b class="shot"></b>Shot</span>
+      <span><b class="goal"></b>Goal</span>
+    </div>
+    <div class="transport" hidden>
+      <div class="time-rail">
+        <label class="sr-only" for="seek">Match time</label>
+        <input type="range" id="seek" min="0" step="1" value="0">
+        <div class="time-ticks" aria-hidden="true"></div>
+      </div>
+      <div class="commands" aria-label="Playback and view controls">
+        <button id="play" type="button">Pause</button>
+        <button id="replay" type="button">Replay</button>
+        <button id="reset" type="button">Reset view</button>
+        <label class="sr-only" for="speed">Playback speed</label>
+        <select id="speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+      </div>
+    </div>
+    <footer class="base">
+      <dl class="stats" aria-label="Passing statistics" hidden>
+        <div><dt>Attempts</dt><dd>0</dd></div>
+        <div><dt>Completed</dt><dd>0</dd></div>
+        <div><dt>Completion</dt><dd>0.0%</dd></div>
+        <div><dt>Progressive</dt><dd>0</dd></div>
+      </dl>
+      <div class="credits">
+        <a class="source" href="https://github.com/hudl/open-data"><img src="./vendor/statsbomb.svg" width="17" height="17" alt="">Data: StatsBomb Open Data</a>
+        <span class="model">Recorded event endpoints · Compressed playback</span>
+        <span class="references"><a href="https://github.com/ishraqrayeed/ira-30daymapchallenge-2026/tree/main/maps/day24-network">Methods</a></span>
+      </div>
+    </footer>
+    <noscript><p class="no-script">The interactive pitch requires JavaScript.</p></noscript>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
