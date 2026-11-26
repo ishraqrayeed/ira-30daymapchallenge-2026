@@ -446,6 +446,25 @@ def package_day25(root: Path, destination: Path) -> None:
     print("Packaged the Day 25 Weasley clock and OpenWizardMap archive")
 
 
+def package_day26(root: Path, destination: Path) -> None:
+    """Package the static Lake Hood poster and both downloadable formats."""
+    source = root / "maps/day26-water"
+    if not (source / "index.html").is_file():
+        return
+    target = destination / "day26-water"
+    assets = ("index.html", "output/the-airport-that-floats.png", "output/the-airport-that-floats.svg")
+    for name in assets:
+        relative = Path(name)
+        if not (source / relative).is_file():
+            raise ValueError(f"Day 26 poster asset missing: {relative}")
+        if any((target / part).is_symlink() for part in (relative, *relative.parents)):
+            raise ValueError(f"Refusing to overwrite a Day 26 symlink: {relative}")
+    for name in assets:
+        output = target / name
+        output.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source / name, output)
+
+
 def package_day23_poster(root: Path, destination: Path) -> None:
     source = root / 'maps/day23-taste'
     target = destination / 'day23-taste'
@@ -855,6 +874,7 @@ def build(root: Path = ROOT, destination: Path | None = None) -> Path:
     package_day23_poster(root, destination)
     package_day24(root, destination)
     package_day25(root, destination)
+    package_day26(root, destination)
     package_day12(root, destination)
     package_day11(root, destination)
     package_day10(root, destination)

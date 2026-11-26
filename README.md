@@ -239,3 +239,11 @@ hands.
 [Explore the clock](https://ishraqrayeed.github.io/ira-30daymapchallenge-2026/day25-is-this-a-map/) ·
 [Sources and methods](maps/day25-is-this-a-map/README.md) ·
 [OpenWizardMap archive](maps/day25-is-this-a-map/archive/openwizardmap/README.md)
+
+## Day 26 — Water
+
+**The Airport That Floats** maps the three water lanes at Anchorage’s
+Lake Hood Seaplane Base.
+
+[Poster](maps/day26-water/output/the-airport-that-floats.png) ·
+[Sources and methods](maps/day26-water/README.md)
