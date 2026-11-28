@@ -30,3 +30,6 @@ data/day11-traffic/
 # Day 17 derived georeferenced crops; original source caches remain ignored.
 !maps/day17-light-dark/data/*-brightness.tif
 !maps/day17-light-dark/data/*-iss.tif
+
+# Day 29 signed dNBR is a deliverable. Source windows stay under data/raw/.
+!maps/day29-raster/output/lahaina-dnbr.tif

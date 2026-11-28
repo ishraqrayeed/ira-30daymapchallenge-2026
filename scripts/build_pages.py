@@ -511,6 +511,25 @@ def package_day28(root: Path, destination: Path) -> None:
         shutil.copyfile(source / relative, output)
 
 
+def package_day29(root: Path, destination: Path) -> None:
+    """Package the Lahaina posters, signed raster, and reproduction notes."""
+    source = root / "maps/day29-raster"
+    if not (source / "output/lahaina.png").is_file():
+        return
+    target = destination / "day29-raster"
+    for name in ("README.md", "build.py", "before_after.py", "output/lahaina.png",
+                 "output/lahaina-before-after.png", "output/lahaina-before-after-amber.png",
+                 "output/lahaina-before-after-brick-red.png", "surface_change.py",
+                 "output/lahaina-surface-change.png", "triptych.py",
+                 "output/lahaina-triptych.png", "output/lahaina-dnbr.tif"):
+        relative = Path(name)
+        if any((target / part).is_symlink() for part in (relative, *relative.parents)):
+            raise ValueError(f"Refusing to overwrite a Day 29 symlink: {relative}")
+        output = target / relative
+        output.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source / relative, output)
+
+
 def package_day23_poster(root: Path, destination: Path) -> None:
     source = root / 'maps/day23-taste'
     target = destination / 'day23-taste'
@@ -923,6 +942,7 @@ def build(root: Path = ROOT, destination: Path | None = None) -> Path:
     package_day26(root, destination)
     package_day27(root, destination)
     package_day28(root, destination)
+    package_day29(root, destination)
     package_day12(root, destination)
     package_day11(root, destination)
     package_day10(root, destination)

@@ -263,3 +263,14 @@ suspected holding patterns in a blueprint animated from historical ADS-B.
 
 [Watch the animation](https://ishraqrayeed.github.io/ira-30daymapchallenge-2026/day28-feeling/) ·
 [Sources and methods](maps/day28-feeling/README.md)
+
+## Day 29 — Raster
+
+**Lahaina** compares two Sentinel‑2 views before and after the August 2023
+wildfire.
+
+[Natural-color and dNBR triptych](maps/day29-raster/output/lahaina-triptych.png) ·
+[Surface change portrait](maps/day29-raster/output/lahaina-surface-change.png) ·
+[Before-and-after poster](maps/day29-raster/output/lahaina-before-after.png) ·
+[dNBR companion](maps/day29-raster/output/lahaina.png) ·
+[Sources and methods](maps/day29-raster/README.md)
