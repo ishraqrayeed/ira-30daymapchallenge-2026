@@ -465,6 +465,33 @@ def package_day26(root: Path, destination: Path) -> None:
         shutil.copyfile(source / name, output)
 
 
+def package_day27(root: Path, destination: Path) -> None:
+    """Package the Atlanta replay, poster, and supporting diagnostics."""
+    source = root / "maps/day27-new-tool"
+    if not (source / "index.html").is_file():
+        return
+    target = destination / "day27-new-tool"
+    assets = [
+        "index.html", "replay.css", "replay.js", "README.md", "FEASIBILITY.md",
+        "qa.json", "extraction.json", "fonts/barlow-regular.ttf",
+        "fonts/barlow-condensed-bold.ttf", "fonts/BARLOW-OFL.txt",
+        "output/why-planes-fly-in-circles.png", "output/why-planes-fly-in-circles.mp4",
+        "diagnostics/arrivals-250km.png",
+    ]
+    for pattern in ("event-*.png", "audit-*.png"):
+        assets.extend(path.relative_to(source) for path in sorted((source / "diagnostics").glob(pattern)))
+    for name in assets:
+        relative = Path(name)
+        if not (source / relative).is_file():
+            raise ValueError(f"Day 27 replay asset missing: {relative}")
+        if any((target / part).is_symlink() for part in (relative, *relative.parents)):
+            raise ValueError(f"Refusing to overwrite a Day 27 symlink: {relative}")
+    for name in assets:
+        output = target / name
+        output.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source / name, output)
+
+
 def package_day23_poster(root: Path, destination: Path) -> None:
     source = root / 'maps/day23-taste'
     target = destination / 'day23-taste'
@@ -875,6 +902,7 @@ def build(root: Path = ROOT, destination: Path | None = None) -> Path:
     package_day24(root, destination)
     package_day25(root, destination)
     package_day26(root, destination)
+    package_day27(root, destination)
     package_day12(root, destination)
     package_day11(root, destination)
     package_day10(root, destination)

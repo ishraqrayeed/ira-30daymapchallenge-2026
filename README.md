@@ -247,3 +247,11 @@ Lake Hood Seaplane Base.
 
 [Poster](maps/day26-water/output/the-airport-that-floats.png) ·
 [Sources and methods](maps/day26-water/README.md)
+
+## Day 27 — New Tool
+
+**Why Planes Fly in Circles** retraces 136 likely Atlanta arrivals and 11
+suspected holding patterns in a blueprint animated from historical ADS-B.
+
+[Open the replay](https://ishraqrayeed.github.io/ira-30daymapchallenge-2026/day27-new-tool/) ·
+[Methods and diagnostics](maps/day27-new-tool/README.md)

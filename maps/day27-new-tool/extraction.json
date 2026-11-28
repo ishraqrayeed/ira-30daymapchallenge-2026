@@ -1,0 +1,13 @@
+{
+  "start_utc": "2026-07-13T16:00:00+00:00",
+  "end_utc_exclusive": "2026-07-14T00:00:00+00:00",
+  "radius_km": 250,
+  "query": "SELECT icao, aircraft_flight AS callsign, toUnixTimestamp64Milli(time) AS epoch_ms,\n       lat, lon, altitude AS altitude_ft, ground_speed AS speed_kt, track_degrees AS track_deg,\n       vertical_rate AS vertical_fpm, source AS position_source,\n       aircraft_true_heading AS true_heading\nFROM planes_mercator\nWHERE date BETWEEN '2026-07-13' AND '2026-07-14'\n  AND time >= toDateTime64('2026-07-13 16:00:00', 3, 'UTC')\n  AND time < toDateTime64('2026-07-14 00:00:00', 3, 'UTC')\n  AND mercator_x BETWEEN 1107969520 AND 1172474384\n  AND mercator_y BETWEEN 1688030870 AND 1752862203\n  AND greatCircleDistance(lon, lat, -84.4277, 33.6407) <= 250000\n  AND data_source = 'adsb.lol' AND altitude BETWEEN 500 AND 33000\nFORMAT CSVWithNames",
+  "endpoint": "https://kvzqttvc2n.eu-west-1.aws.clickhouse-staging.com/",
+  "source": "adsb.lol via ADSB.exposed",
+  "license": "ODbL-1.0",
+  "csv_sha256": "9b3b4fa1addbab78642a113a11a22ac2529d12eec54ec6cef245ed08c7eb2a6b",
+  "retrieved_utc": "2026-11-28T03:04:12.893471+00:00",
+  "runways_source": "https://davidmegginson.github.io/ourairports-data/runways.csv",
+  "runways_sha256": "e51215a90679dcbb653e8df68dde617b19c3f32754bddafe3a98505e6d3cdead"
+}

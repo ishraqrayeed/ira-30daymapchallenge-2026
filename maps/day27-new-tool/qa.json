@@ -1,0 +1,30 @@
+{
+  "extracted": 668478,
+  "identifiers": 1708,
+  "empty_callsign": 503978,
+  "zero_or_null_vertical_rate": 66396,
+  "zero_or_null_true_heading": 665493,
+  "zero_or_null_track": 3338,
+  "zero_or_null_speed": 1064,
+  "core_altitude_rows": 429557,
+  "first_utc": "2026-07-13 16:00:00.080000+00:00",
+  "last_utc": "2026-07-13 23:59:59.960000+00:00",
+  "valid_unique_adsb": 661868,
+  "reconstructed_tracks": 2828,
+  "implausible_links_split": 7,
+  "callsign_changes_split": 452,
+  "eligible_tracks": 2392,
+  "likely_arrivals_before_clip": 540,
+  "likely_atl_arrivals": 540,
+  "suspected_events": 15,
+  "strong_geometry": 8,
+  "holding_aircraft": 14,
+  "arrival_sampling_seconds": {
+    "0.05": 0.49,
+    "0.5": 3.83,
+    "0.95": 19.51,
+    "0.99": 19.91
+  },
+  "gaps_over_35s": 4,
+  "radius_km": 250
+}
