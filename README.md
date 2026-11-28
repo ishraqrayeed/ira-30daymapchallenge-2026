@@ -255,3 +255,11 @@ suspected holding patterns in a blueprint animated from historical ADS-B.
 
 [Open the replay](https://ishraqrayeed.github.io/ira-30daymapchallenge-2026/day27-new-tool/) ·
 [Methods and diagnostics](maps/day27-new-tool/README.md)
+
+## Day 28 — Feeling
+
+**City of Mosques** follows the evening call to prayer across Dhaka in a
+30-second animation.
+
+[Watch the animation](https://ishraqrayeed.github.io/ira-30daymapchallenge-2026/day28-feeling/) ·
+[Sources and methods](maps/day28-feeling/README.md)

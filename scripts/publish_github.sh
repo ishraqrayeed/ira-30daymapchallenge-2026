@@ -92,6 +92,10 @@ fi
 if [[ -f maps/day23-taste/poster.png ]]; then
   git add -- maps/day23-taste/poster.png
 fi
+# Day 28 includes a downloadable fully lit poster.
+if [[ -f maps/day28-feeling/output/city-of-mosques.png ]]; then
+  git add -- maps/day28-feeling/output/city-of-mosques.png
+fi
 if ! git diff --cached --quiet; then
   git commit -m "$commit_message"
 fi

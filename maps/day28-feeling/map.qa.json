@@ -1,0 +1,365 @@
+{
+  "osm_snapshot": "2026-11-27T21:21:21Z",
+  "pbf_sha256": "c9e6dca7a41b7b81f28d18118649d67dbd265547e450c942c3e4d514e0dbc5a9",
+  "boundary": "maps/day03-polygons/dhaka_city_boundary.geojson",
+  "measurement_crs": "EPSG:32646",
+  "count": 1452,
+  "area_sq_mi": 117.57176175538817,
+  "density_per_sq_mi": 12.34990424844473,
+  "inside_before_deduplication": 1539,
+  "duplicates": [
+    {
+      "removed": "way/1107003646",
+      "kept": "way/1457400246"
+    },
+    {
+      "removed": "way/644413036",
+      "kept": "way/644413035"
+    },
+    {
+      "removed": "way/1510255313",
+      "kept": "way/1510255315"
+    },
+    {
+      "removed": "node/9066914350",
+      "kept": "way/568411568"
+    },
+    {
+      "removed": "node/13495300987",
+      "kept": "way/367580009"
+    },
+    {
+      "removed": "node/8374024123",
+      "kept": "way/1221677696"
+    },
+    {
+      "removed": "way/295551829",
+      "kept": "way/986278289"
+    },
+    {
+      "removed": "node/266876380",
+      "kept": "way/375586503"
+    },
+    {
+      "removed": "node/6920874964",
+      "kept": "way/501108720"
+    },
+    {
+      "removed": "node/11953731395",
+      "kept": "way/297589572"
+    },
+    {
+      "removed": "node/13266847796",
+      "kept": "way/377691117"
+    },
+    {
+      "removed": "node/9579165717",
+      "kept": "way/388382347"
+    },
+    {
+      "removed": "node/13251995955",
+      "kept": "way/388382347"
+    },
+    {
+      "removed": "way/1381180628",
+      "kept": "way/448599303"
+    },
+    {
+      "removed": "relation/19036657",
+      "kept": "way/448599303"
+    },
+    {
+      "removed": "node/8857879228",
+      "kept": "way/957243170"
+    },
+    {
+      "removed": "node/414035701",
+      "kept": "way/737554438"
+    },
+    {
+      "removed": "node/5776577000",
+      "kept": "way/448164163"
+    },
+    {
+      "removed": "way/245019710",
+      "kept": "way/588937791"
+    },
+    {
+      "removed": "node/6834270731",
+      "kept": "way/498175939"
+    },
+    {
+      "removed": "node/2992042053",
+      "kept": "way/295468200"
+    },
+    {
+      "removed": "node/11930030671",
+      "kept": "way/537464572"
+    },
+    {
+      "removed": "node/3711539506",
+      "kept": "way/956215962"
+    },
+    {
+      "removed": "node/14284000701",
+      "kept": "way/441123653"
+    },
+    {
+      "removed": "node/4527944135",
+      "kept": "way/456550269"
+    },
+    {
+      "removed": "node/4528270300",
+      "kept": "way/456579771"
+    },
+    {
+      "removed": "node/12033282868",
+      "kept": "way/430820872"
+    },
+    {
+      "removed": "node/6795162870",
+      "kept": "way/586535431"
+    },
+    {
+      "removed": "node/4715484646",
+      "kept": "way/234106448"
+    },
+    {
+      "removed": "node/3803653189",
+      "kept": "way/499834799"
+    },
+    {
+      "removed": "node/11768475374",
+      "kept": "way/509392192"
+    },
+    {
+      "removed": "node/4966114176",
+      "kept": "way/604855812"
+    },
+    {
+      "removed": "node/387552338",
+      "kept": "way/337155945"
+    },
+    {
+      "removed": "node/1813536825",
+      "kept": "way/504675138"
+    },
+    {
+      "removed": "node/3331747283",
+      "kept": "way/298472672"
+    },
+    {
+      "removed": "node/5222657551",
+      "kept": "way/427290748"
+    },
+    {
+      "removed": "node/12022697027",
+      "kept": "way/323155396"
+    },
+    {
+      "removed": "node/2989542984",
+      "kept": "way/441380462"
+    },
+    {
+      "removed": "node/3745138230",
+      "kept": "way/343777906"
+    },
+    {
+      "removed": "node/4579538189",
+      "kept": "way/374514991"
+    },
+    {
+      "removed": "node/11821931887",
+      "kept": "way/1157157405"
+    },
+    {
+      "removed": "node/4637073990",
+      "kept": "way/1014251981"
+    },
+    {
+      "removed": "node/13000084402",
+      "kept": "way/1041895818"
+    },
+    {
+      "removed": "node/12033289421",
+      "kept": "way/498993370"
+    },
+    {
+      "removed": "node/11828175487",
+      "kept": "way/296576632"
+    },
+    {
+      "removed": "node/7045926581",
+      "kept": "way/499042019"
+    },
+    {
+      "removed": "node/4531545618",
+      "kept": "way/456595486"
+    },
+    {
+      "removed": "node/4741803652",
+      "kept": "way/481245649"
+    },
+    {
+      "removed": "node/13266865264",
+      "kept": "way/376485981"
+    },
+    {
+      "removed": "node/3711598591",
+      "kept": "way/376485981"
+    },
+    {
+      "removed": "node/11821835357",
+      "kept": "way/1157207378"
+    },
+    {
+      "removed": "node/4364322493",
+      "kept": "way/438488248"
+    },
+    {
+      "removed": "node/5245106621",
+      "kept": "way/337747362"
+    },
+    {
+      "removed": "node/3448078013",
+      "kept": "way/337747362"
+    },
+    {
+      "removed": "node/9694573156",
+      "kept": "way/630857713"
+    },
+    {
+      "removed": "node/12073110669",
+      "kept": "way/495119522"
+    },
+    {
+      "removed": "node/11942055696",
+      "kept": "way/1287663242"
+    },
+    {
+      "removed": "node/13954755741",
+      "kept": "way/992062338"
+    },
+    {
+      "removed": "node/13954345440",
+      "kept": "way/505463976"
+    },
+    {
+      "removed": "node/8889514797",
+      "kept": "way/453039065"
+    },
+    {
+      "removed": "node/3529389424",
+      "kept": "way/346345726"
+    },
+    {
+      "removed": "node/12009446877",
+      "kept": "way/506027789"
+    },
+    {
+      "removed": "node/14284000801",
+      "kept": "way/1560283156"
+    },
+    {
+      "removed": "node/10091429590",
+      "kept": "way/956507367"
+    },
+    {
+      "removed": "node/13264877441",
+      "kept": "way/436834187"
+    },
+    {
+      "removed": "node/8857598610",
+      "kept": "way/444134751"
+    },
+    {
+      "removed": "node/8857598609",
+      "kept": "way/502553719"
+    },
+    {
+      "removed": "node/4780086990",
+      "kept": "way/375192218"
+    },
+    {
+      "removed": "node/4388871527",
+      "kept": "way/441124785"
+    },
+    {
+      "removed": "node/4327365718",
+      "kept": "way/323698936"
+    },
+    {
+      "removed": "node/3302179270",
+      "kept": "way/321429534"
+    },
+    {
+      "removed": "node/12025557504",
+      "kept": "way/321429534"
+    },
+    {
+      "removed": "node/3529042721",
+      "kept": "way/321429534"
+    },
+    {
+      "removed": "node/4009183781",
+      "kept": "way/385445338"
+    },
+    {
+      "removed": "node/5778603113",
+      "kept": "way/451517750"
+    },
+    {
+      "removed": "node/11942068795",
+      "kept": "way/1563906908"
+    },
+    {
+      "removed": "node/3277515357",
+      "kept": "way/321031189"
+    },
+    {
+      "removed": "node/7773491993",
+      "kept": "way/832650992"
+    },
+    {
+      "removed": "node/5596045668",
+      "kept": "way/585621756"
+    },
+    {
+      "removed": "node/6382154806",
+      "kept": "way/688587676"
+    },
+    {
+      "removed": "node/6382154186",
+      "kept": "way/499426647"
+    },
+    {
+      "removed": "node/5622156246",
+      "kept": "way/588702990"
+    },
+    {
+      "removed": "node/5622157097",
+      "kept": "way/660922142"
+    },
+    {
+      "removed": "node/5622154825",
+      "kept": "way/588695379"
+    },
+    {
+      "removed": "node/6317294492",
+      "kept": "node/5510077965"
+    },
+    {
+      "removed": "node/5622153479",
+      "kept": "node/5622153460"
+    },
+    {
+      "removed": "node/6920879598",
+      "kept": "node/6920138043"
+    }
+  ],
+  "kept_by_type": {
+    "way": 511,
+    "relation": 1,
+    "node": 940
+  }
+}

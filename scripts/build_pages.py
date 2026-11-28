@@ -492,6 +492,25 @@ def package_day27(root: Path, destination: Path) -> None:
         shutil.copyfile(source / name, output)
 
 
+def package_day28(root: Path, destination: Path) -> None:
+    """Package the Dhaka animation and its map data notes."""
+    source = root / "maps/day28-feeling"
+    if not (source / "index.html").is_file():
+        return
+    target = destination / "day28-feeling"
+    assets = ("index.html", "README.md", "map.qa.json",
+              "output/city-of-mosques.mp4", "output/city-of-mosques.png")
+    for name in assets:
+        relative = Path(name)
+        output = target / relative
+        if not (source / relative).is_file():
+            raise ValueError(f"Day 28 animation asset missing: {relative}")
+        if any((target / part).is_symlink() for part in (relative, *relative.parents)):
+            raise ValueError(f"Refusing to overwrite a Day 28 symlink: {relative}")
+        output.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source / relative, output)
+
+
 def package_day23_poster(root: Path, destination: Path) -> None:
     source = root / 'maps/day23-taste'
     target = destination / 'day23-taste'
@@ -903,6 +922,7 @@ def build(root: Path = ROOT, destination: Path | None = None) -> Path:
     package_day25(root, destination)
     package_day26(root, destination)
     package_day27(root, destination)
+    package_day28(root, destination)
     package_day12(root, destination)
     package_day11(root, destination)
     package_day10(root, destination)

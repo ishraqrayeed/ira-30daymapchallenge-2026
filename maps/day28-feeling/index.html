@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0f21">
+  <title>City of Mosques · Day 28</title>
+  <style>
+    html { color-scheme: dark; background: #0c0f21; color: #b6bfd4; }
+    body { margin: 0; font: 1rem/1.5 system-ui, sans-serif; }
+    main { max-width: 1920px; margin: auto; }
+    video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #0c0f21; }
+    footer { display: flex; gap: .5rem 1.3rem; flex-wrap: wrap; padding: .7rem 1.15rem; }
+    a { color: #e8bc85; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    @media (max-width: 44rem) {
+      header.sr-only { position: static; width: auto; height: auto; clip-path: none; padding: 0 1.15rem; }
+      h1 { color: #f9d7a0; font: 2.5rem/1.1 Georgia, serif; margin: 1.1rem 0 .5rem; }
+      header p { margin: .4rem 0 .85rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="sr-only">
+      <h1>City of Mosques</h1>
+      <p>Dhaka at the evening call to prayer</p>
+    </header>
+    <video controls playsinline preload="metadata" aria-label="City of Mosques, a 30-second animated map of Dhaka" aria-describedby="map-description">
+      <source src="output/city-of-mosques.mp4" type="video/mp4">
+      <a href="output/city-of-mosques.mp4">Download City of Mosques</a>
+    </video>
+    <p id="map-description" class="sr-only">Amber halos brighten in staggered groups around mapped mosques throughout Dhaka North and Dhaka South. The fully lit map holds for the final seven seconds with the sounds of the adhan, rain and street life.</p>
+    <footer>
+      <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+      <a href="README.md">Sources and methods</a>
+      <a href="output/city-of-mosques.mp4" download>Download MP4</a>
+      <a href="output/city-of-mosques.png" download>Download poster</a>
+    </footer>
+  </main>
+</body>
+</html>
