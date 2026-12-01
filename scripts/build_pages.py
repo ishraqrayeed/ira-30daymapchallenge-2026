@@ -530,6 +530,31 @@ def package_day29(root: Path, destination: Path) -> None:
         shutil.copyfile(source / relative, output)
 
 
+def package_day30(root: Path, destination: Path) -> None:
+    """Package the drawing and any available print worksheets."""
+    source = root / "maps/day30-pen-paper"
+    target = destination / "day30-pen-paper"
+    drawing = source / "drawing.jpeg"
+    if drawing.is_file():
+        if target.is_symlink() or (target / drawing.name).is_symlink():
+            raise ValueError(f"Refusing to overwrite a Day 30 symlink: {drawing.name}")
+        target.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(drawing, target / drawing.name)
+
+    source = source / "output/pdf"
+    files = ("bangladesh-grid-reference.pdf", "bangladesh-grid-tracing.pdf")
+    if not any((source / name).is_file() for name in files):
+        return
+    for name in files:
+        if not (source / name).is_file():
+            raise ValueError(f"Day 30 worksheet missing: {name}")
+        if target.is_symlink() or (target / name).is_symlink():
+            raise ValueError(f"Refusing to overwrite a Day 30 symlink: {name}")
+    target.mkdir(parents=True, exist_ok=True)
+    for name in files:
+        shutil.copyfile(source / name, target / name)
+
+
 def package_day23_poster(root: Path, destination: Path) -> None:
     source = root / 'maps/day23-taste'
     target = destination / 'day23-taste'
@@ -943,6 +968,7 @@ def build(root: Path = ROOT, destination: Path | None = None) -> Path:
     package_day27(root, destination)
     package_day28(root, destination)
     package_day29(root, destination)
+    package_day30(root, destination)
     package_day12(root, destination)
     package_day11(root, destination)
     package_day10(root, destination)
