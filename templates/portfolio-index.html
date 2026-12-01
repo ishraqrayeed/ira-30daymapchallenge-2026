@@ -7,11 +7,17 @@
   <title>30DayMapChallenge 2026</title>
   <style>
     *{box-sizing:border-box}body{margin:0;background:#f5f1e8;color:#24343c;font:16px/1.6 system-ui,-apple-system,sans-serif}
-    main{max-width:940px;margin:auto;padding:64px 28px 80px}.eyebrow{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:#647179}
+    main{max-width:1320px;margin:auto;padding:64px 28px 80px}.eyebrow{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:#647179}
     h1{font-size:clamp(35px,6vw,58px);line-height:1.1;letter-spacing:-.04em;margin:20px 0}header p{max-width:600px;color:#647179;font-size:18px}
-    .map-card{display:block;color:inherit;text-decoration:none;border:1px solid #d6d0c5;border-radius:6px;margin-top:44px;padding:28px;background:#fbf9f3;transition:border-color .15s}
-    .map-card:hover,.map-card:focus-visible{border-color:#087f8c;outline-color:#087f8c}.day{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#087f8c}h2{font-size:25px;line-height:1.3;margin:12px 0}.map-card p{color:#647179;margin:8px 0}.open-map{display:inline-block;color:#087f8c;margin-top:16px;font-weight:600}
-    footer{border-top:1px solid #d6d0c5;margin-top:44px;padding-top:18px;font-size:13px;color:#647179}footer a{color:inherit}@media(max-width:600px){main{padding-top:36px}.map-card{padding:22px}}
+    .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
+    .map-card{display:flex;flex-direction:column;color:inherit;text-decoration:none;border:1px solid #d6d0c5;border-radius:6px;overflow:hidden;background:#fbf9f3;transition:border-color .15s}
+    .map-card:hover,.map-card:focus-visible{border-color:#087f8c;outline-color:#087f8c}
+    .map-card img{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#20272b}
+    .caption{padding:14px 16px 17px}.day{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#087f8c}
+    h2{font-size:19px;line-height:1.3;margin:5px 0 0}
+    footer{border-top:1px solid #d6d0c5;margin-top:44px;padding-top:18px;font-size:13px;color:#647179}footer a{color:inherit}
+    @media(max-width:900px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
+    @media(max-width:540px){main{padding:32px 18px 55px}.gallery{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -21,187 +27,219 @@
       <h1>30DayMapChallenge</h1>
       <p>A month of maps about transportation, mobility, and the places we explore.</p>
     </header>
-    <a class="map-card" href="./day01-points/">
-      <div class="day">Day 01 / Points</div>
-      <h2>Someone Was Walking Here.</h2>
-      <p>Fatal crashes involving pedestrians · Denver · 2021–2025</p>
-      <span class="open-map">Explore the interactive map →</span>
-    </a>
-    <a class="map-card" href="./day02-lines/">
-      <div class="day">Day 02 / Lines</div>
-      <h2>Every Line a Climb.</h2>
-      <p>Rocky Mountain National Park's hiking trails, colored by elevation.</p>
-      <span class="open-map">Explore the interactive map →</span>
-    </a>
-    <a class="map-card" href="./day03-polygons/">
-      <div class="day">Day 03 / Polygons</div>
-      <h2>Dhaka in 45 Minutes</h2>
-      <p>How far can you travel from Farmgate? · Metro + walking accessibility · Dhaka</p>
-      <span class="open-map">Explore the interactive map →</span>
-    </a>
-    <a class="map-card" href="./day04-clusters/">
-      <div class="day">Day 04 / Clusters</div>
-      <h2>Halal in Manhattan</h2>
-      <p>121 public-source locations · Fourteen spatial clusters · A sample, not a census.</p>
-      <span class="open-map">Explore the interactive map →</span>
-    </a>
-    <a class="map-card" href="./day05-sight/">
-      <div class="day">Day 05 / Sight</div>
-      <h2>What Messi Saw</h2>
-      <p>35 World Cup 2026 shots · The geometry of a view of goal.</p>
-      <span class="open-map">Explore the geometric study →</span>
-    </a>
-    <a class="map-card" href="./day06-vintage/">
-      <div class="day">Day 06 / Vintage</div>
-      <h2>TELLURIDE</h2>
-      <p>Echoes of a Mining Town · Historic structures and fine USGS terrain contours.</p>
-      <span class="open-map">Explore the interactive atlas →</span>
-    </a>
-    <a class="map-card" href="./day07-10-minute/">
-      <div class="day">Day 07 / Accessibility</div>
-      <h2>Same city. Quite the journey.</h2>
-      <p>Denver Union Station → Denver International Airport · A 25-mile drive within one city.</p>
-      <span class="open-map">View the map →</span>
-    </a>
-    <a class="map-card" href="./day08-utopia/">
-      <div class="day">Day 08 / Utopia</div>
-      <h2>What If DFW Had NYC’s Subway?</h2>
-      <p>An alternate reality where the Metroplex runs on rails.</p>
-      <span class="open-map">Explore the imagined network →</span>
-    </a>
-    <a class="map-card" href="./day09-urban-rural/">
-      <div class="day">Day 09 / Urban–Rural</div>
-      <h2>Las Vegas — The Desert That Became a City</h2>
-      <p>Compare and animate Las Vegas’s developed footprint, 1975–2020.</p>
-      <span class="open-map">Explore the changing valley →</span>
-    </a>
-    <a class="map-card" href="./day10-prompting-only/">
-      <div class="day">Day 10 / Prompt Only</div>
-      <h2>The Other Side of Earth</h2>
-      <p>If you dug straight through the planet, where would you end up?</p>
-      <span class="open-map">Find your antipode →</span>
-    </a>
-    <a class="map-card" href="./day11-sound/">
-      <div class="day">Day 11 / Sound</div>
-      <h2>The World in Traffic</h2>
-      <p>12 cities. 12 streets. 12 soundscapes.</p>
-      <span class="open-map">Listen to the streets →</span>
-    </a>
-    <a class="map-card" href="./day12-power/">
-      <div class="day">Day 12 / Power</div>
-      <h2>The Pulse of Hoover Dam</h2>
-      <p>Real transmission corridors. An imagined pulse across the Southwest.</p>
-      <span class="open-map">Watch the grid awaken →</span>
-    </a>
-    <a class="map-card" href="./day13-interactions/">
-      <div class="day">Day 13 / Interactions</div>
-      <h2>The Great American Road Trip</h2>
-      <p>1,000 miles. How many states can you visit?</p>
-      <span class="open-map">Plan your road trip →</span>
-    </a>
-    <a class="map-card" href="./day14-borgesian/">
-      <div class="day">Day 14 / Borgesian Map</div>
-      <h2>Denver, City of 280+ Parks</h2>
-      <p>From the city’s park system to a single mapped bench in Washington Park.</p>
-      <span class="open-map">Follow the map inward →</span>
-    </a>
-    <a class="map-card" href="./day15-inside-out/">
-      <div class="day">Day 15 / Inside Out</div>
-      <h2>The Road Carved Into the Mountains</h2>
-      <p>Photograph, GIS alignment and a floating 3D road: the Bear Creek switchbacks of US 550.</p>
-      <span class="open-map">View the poster →</span>
-    </a>
-    <a class="map-card" href="./day16-collaborative/">
-      <div class="day">Day 16 / Collaborative</div>
-      <h2>The Invisible Symphony</h2>
-      <p>America, Listening to Satellites. Real GPS Doppler measurements from 116 selected NOAA receivers.</p>
-      <span class="open-map">Watch the signals arrive →</span>
-    </a>
-    <a class="map-card" href="./day17-light-dark/">
-      <div class="day">Day 17 / Light &amp; Dark</div>
-      <h2>The First 5, the Last 5</h2>
-      <p>Flying home from JFK to Denver · Five recorded miles at each end · VIIRS brightness and ISS detail.</p>
-      <span class="open-map">Replay the flight home →</span>
-    </a>
-    <a class="map-card" href="./day18-null/">
-      <div class="day">Day 18 / NULL</div>
-      <h2>The Great American Nothing</h2>
-      <p>A fixed-frame westbound drive on I-70 that reveals repetitive landscapes.</p>
-      <span class="open-map">Drive from St. Louis to Denver →</span>
-    </a>
-    <a class="map-card" href="./day19-smell/">
-      <div class="day">Day 19 / Senses: Smell</div>
-      <h2>Where Cinnamon Grows</h2>
-      <p>A cinnamon quill echoes the terrain of Sumatra’s Kerinci Highlands.</p>
-      <span class="open-map">View the poster →</span>
-    </a>
-    <a class="map-card" href="./day20-hexagons/">
-      <div class="day">Day 20 / Hexagons</div>
-      <h2>Where America Learns to Play Soccer</h2>
-      <p>2,307 listed soccer club locations across all 50 states and D.C., grouped into H3 hexagons.</p>
-      <span class="open-map">Explore the club atlas →</span>
-    </a>
-    <a class="map-card" href="./day21-openstreetmap/">
-      <div class="day">Day 21 / OpenStreetMap</div>
-      <h2>New York by Ferry</h2>
-      <p>Replay a weekday on the East River and Astoria ferry routes.</p>
-      <span class="open-map">Watch the ferries →</span>
-    </a>
-    <a class="map-card" href="./day22-projection/">
-      <div class="day">Day 22 / Projection</div>
-      <h2>Baba, Wait… There’s Another Russia!</h2>
-      <p>Follow Aydin’s discovery from the edges of a world map to a globe and back.</p>
-      <span class="open-map">Read the map story →</span>
-    </a>
-    <a class="map-card" href="./day23-taste/">
-      <div class="day">Day 23 / Taste</div>
-      <h2>A Taste of Old Dhaka</h2>
-      <p>Explore 22 food destinations along the Buriganga in a portrait map of Puran Dhaka.</p>
-      <span class="open-map">View the poster →</span>
-    </a>
-    <a class="map-card" href="./day24-network/">
-      <div class="day">Day 24 / Network</div>
-      <h2>The Geometry of Glory</h2>
-      <p>Follow Messi’s passes, shots, and goals through the 2022 World Cup final against France.</p>
-      <span class="open-map">Explore the passing network →</span>
-    </a>
-    <a class="map-card" href="./day25-is-this-a-map/">
-      <div class="day">Day 25 / Is this a map?</div>
-      <h2>How Did the Weasley Clock Work?</h2>
-      <p>A simple spatial join. Watch the Weasleys’ whereabouts move from a wizarding atlas to nine clock hands.</p>
-      <span class="open-map">Open the clock →</span>
-    </a>
-    <a class="map-card" href="./day26-water/">
-      <div class="day">Day 26 / Water</div>
-      <h2>The Airport That Floats</h2>
-      <p>Three water lanes and two illustrative flight paths at Anchorage’s Lake Hood.</p>
-      <span class="open-map">View the poster →</span>
-    </a>
-    <a class="map-card" href="./day27-new-tool/">
-      <div class="day">Day 27 / New Tool</div>
-      <h2>Why Planes Fly in Circles</h2>
-      <p>Replay Atlanta arrivals and suspected airborne holding on a vintage aviation blueprint.</p>
-      <span class="open-map">Play the historical replay →</span>
-    </a>
-    <a class="map-card" href="./day28-feeling/">
-      <div class="day">Day 28 / Feeling</div>
-      <h2>City of Mosques</h2>
-      <p>Watch amber halos gather across Dhaka at the evening call to prayer.</p>
-      <span class="open-map">Play the animation →</span>
-    </a>
-    <a class="map-card" href="./day29-raster/output/lahaina-triptych.png">
-      <div class="day">Day 29 / Raster</div>
-      <h2>Lahaina</h2>
-      <p>See where Sentinel-2 detected surface change after the August 2023 wildfire.</p>
-      <span class="open-map">View the poster →</span>
-    </a>
-    <a class="map-card" href="./day30-pen-paper/drawing.jpeg">
-      <div class="day">Day 30 / Pen &amp; Paper</div>
-      <h2>Bangladesh by Hand</h2>
-      <p>Bangladesh’s eight divisions, drawn by hand one square at a time.</p>
-      <span class="open-map">View the drawing →</span>
-    </a>
-    <footer>More maps will be added as the challenge progresses. <a href="https://github.com/ishraqrayeed/ira-30daymapchallenge-2026">Code and methods ↗</a></footer>
+    <section class="gallery" aria-label="Daily maps">
+      <a class="map-card" href="./day01-points/">
+        <img src="./gallery/day-01.webp" width="1920" height="1080" alt="" decoding="async">
+        <div class="caption">
+          <div class="day">Day 01 / Points</div>
+          <h2>Someone Was Walking Here.</h2>
+        </div>
+      </a>
+      <a class="map-card" href="./day02-lines/">
+        <img src="./gallery/day-02.webp" width="1920" height="1080" alt="" decoding="async">
+        <div class="caption">
+          <div class="day">Day 02 / Lines</div>
+          <h2>Every Line a Climb.</h2>
+        </div>
+      </a>
+      <a class="map-card" href="./day03-polygons/">
+        <img src="./gallery/day-03.webp" width="1920" height="1080" alt="" decoding="async">
+        <div class="caption">
+          <div class="day">Day 03 / Polygons</div>
+          <h2>Dhaka in 45 Minutes</h2>
+        </div>
+      </a>
+      <a class="map-card" href="./day04-clusters/">
+        <img src="./gallery/day-04.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+        <div class="caption">
+          <div class="day">Day 04 / Clusters</div>
+          <h2>Halal in Manhattan</h2>
+        </div>
+      </a>
+      <a class="map-card" href="./day05-sight/">
+        <img src="./gallery/day-05.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+        <div class="caption">
+          <div class="day">Day 05 / Sight</div>
+          <h2>What Messi Saw</h2>
+        </div>
+      </a>
+      <a class="map-card" href="./day06-vintage/">
+        <img src="./gallery/day-06.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+        <div class="caption">
+          <div class="day">Day 06 / Vintage</div>
+          <h2>TELLURIDE</h2>
+        </div>
+      </a>
+      <a class="map-card" href="./day07-10-minute/">
+        <img src="./gallery/day-07.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+        <div class="caption">
+          <div class="day">Day 07 / Accessibility</div>
+          <h2>Same city. Quite the journey.</h2>
+        </div>
+      </a>
+      <a class="map-card" href="./day08-utopia/">
+        <img src="./gallery/day-08.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+        <div class="caption">
+          <div class="day">Day 08 / Utopia</div>
+          <h2>What If DFW Had NYC’s Subway?</h2>
+        </div>
+      </a>
+      <a class="map-card" href="./day09-urban-rural/">
+        <img src="./gallery/day-09.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+        <div class="caption">
+          <div class="day">Day 09 / Urban–Rural</div>
+          <h2>Las Vegas — The Desert That Became a City</h2>
+        </div>
+      </a>
+      <a class="map-card" href="./day10-prompting-only/">
+        <img src="./gallery/day-10.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+        <div class="caption">
+          <div class="day">Day 10 / Prompt Only</div>
+          <h2>The Other Side of Earth</h2>
+        </div>
+      </a>
+      <a class="map-card" href="./day11-sound/">
+        <img src="./gallery/day-11.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+        <div class="caption">
+          <div class="day">Day 11 / Sound</div>
+          <h2>The World in Traffic</h2>
+        </div>
+      </a>
+      <a class="map-card" href="./day12-power/">
+        <img src="./gallery/day-12.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+        <div class="caption">
+          <div class="day">Day 12 / Power</div>
+          <h2>The Pulse of Hoover Dam</h2>
+        </div>
+      </a>
+      <a class="map-card" href="./day13-interactions/">
+        <img src="./gallery/day-13.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+        <div class="caption">
+          <div class="day">Day 13 / Interactions</div>
+          <h2>The Great American Road Trip</h2>
+        </div>
+      </a>
+      <a class="map-card" href="./day14-borgesian/">
+        <img src="./gallery/day-14.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+        <div class="caption">
+          <div class="day">Day 14 / Borgesian Map</div>
+          <h2>Denver, City of 280+ Parks</h2>
+        </div>
+      </a>
+      <a class="map-card" href="./day15-inside-out/">
+        <img src="./gallery/day-15.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+        <div class="caption">
+          <div class="day">Day 15 / Inside Out</div>
+          <h2>The Road Carved Into the Mountains</h2>
+        </div>
+      </a>
+      <a class="map-card" href="./day16-collaborative/">
+        <img src="./gallery/day-16.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+        <div class="caption">
+          <div class="day">Day 16 / Collaborative</div>
+          <h2>The Invisible Symphony</h2>
+        </div>
+      </a>
+      <a class="map-card" href="./day17-light-dark/">
+        <img src="./gallery/day-17.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+        <div class="caption">
+          <div class="day">Day 17 / Light &amp; Dark</div>
+          <h2>The First 5, the Last 5</h2>
+        </div>
+      </a>
+      <a class="map-card" href="./day18-null/">
+        <img src="./gallery/day-18.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+        <div class="caption">
+          <div class="day">Day 18 / NULL</div>
+          <h2>The Great American Nothing</h2>
+        </div>
+      </a>
+      <a class="map-card" href="./day19-smell/">
+        <img src="./gallery/day-19.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+        <div class="caption">
+          <div class="day">Day 19 / Senses: Smell</div>
+          <h2>Where Cinnamon Grows</h2>
+        </div>
+      </a>
+      <a class="map-card" href="./day20-hexagons/">
+        <img src="./gallery/day-20.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+        <div class="caption">
+          <div class="day">Day 20 / Hexagons</div>
+          <h2>Where America Learns to Play Soccer</h2>
+        </div>
+      </a>
+      <a class="map-card" href="./day21-openstreetmap/">
+        <img src="./gallery/day-21.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+        <div class="caption">
+          <div class="day">Day 21 / OpenStreetMap</div>
+          <h2>New York by Ferry</h2>
+        </div>
+      </a>
+      <a class="map-card" href="./day22-projection/">
+        <img src="./gallery/day-22.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+        <div class="caption">
+          <div class="day">Day 22 / Projection</div>
+          <h2>Baba, Wait… There’s Another Russia!</h2>
+        </div>
+      </a>
+      <a class="map-card" href="./day23-taste/">
+        <img src="./gallery/day-23.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+        <div class="caption">
+          <div class="day">Day 23 / Taste</div>
+          <h2>A Taste of Old Dhaka</h2>
+        </div>
+      </a>
+      <a class="map-card" href="./day24-network/">
+        <img src="./gallery/day-24.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+        <div class="caption">
+          <div class="day">Day 24 / Network</div>
+          <h2>The Geometry of Glory</h2>
+        </div>
+      </a>
+      <a class="map-card" href="./day25-is-this-a-map/">
+        <img src="./gallery/day-25.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+        <div class="caption">
+          <div class="day">Day 25 / Is this a map?</div>
+          <h2>How Did the Weasley Clock Work?</h2>
+        </div>
+      </a>
+      <a class="map-card" href="./day26-water/">
+        <img src="./gallery/day-26.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+        <div class="caption">
+          <div class="day">Day 26 / Water</div>
+          <h2>The Airport That Floats</h2>
+        </div>
+      </a>
+      <a class="map-card" href="./day27-new-tool/">
+        <img src="./gallery/day-27.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+        <div class="caption">
+          <div class="day">Day 27 / New Tool</div>
+          <h2>Why Planes Fly in Circles</h2>
+        </div>
+      </a>
+      <a class="map-card" href="./day28-feeling/">
+        <img src="./gallery/day-28.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+        <div class="caption">
+          <div class="day">Day 28 / Feeling</div>
+          <h2>City of Mosques</h2>
+        </div>
+      </a>
+      <a class="map-card" href="./day29-raster/output/lahaina-triptych.png">
+        <img src="./gallery/day-29.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+        <div class="caption">
+          <div class="day">Day 29 / Raster</div>
+          <h2>Lahaina</h2>
+        </div>
+      </a>
+      <a class="map-card" href="./day30-pen-paper/drawing.jpeg">
+        <img src="./gallery/day-30.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+        <div class="caption">
+          <div class="day">Day 30 / Pen &amp; Paper</div>
+          <h2>Bangladesh by Hand</h2>
+        </div>
+      </a>
+    </section>
+    <footer><a href="https://github.com/ishraqrayeed/ira-30daymapchallenge-2026">Code and methods ↗</a></footer>
   </main>
 </body>
 </html>

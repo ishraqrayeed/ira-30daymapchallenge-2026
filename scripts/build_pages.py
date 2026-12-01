@@ -828,6 +828,17 @@ def build(root: Path = ROOT, destination: Path | None = None) -> Path:
                 raise ValueError(f'Refusing to overwrite a Day 5 symlink: {name}')
     day.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(root / "templates/portfolio-index.html", destination / "index.html")
+    gallery = root / "assets/gallery"
+    if gallery.is_dir():
+        target = destination / "gallery"
+        if target.is_symlink():
+            raise ValueError("Refusing to overwrite the gallery symlink")
+        target.mkdir(exist_ok=True)
+        for day_number in range(1, 31):
+            name = f"day-{day_number:02}.webp"
+            if (target / name).is_symlink():
+                raise ValueError(f"Refusing to overwrite a gallery symlink: {name}")
+            shutil.copyfile(gallery / name, target / name)
     shutil.copyfile(html, day / "index.html")
     shutil.copyfile(qa, day / "map.qa.json")
     report = (source / "map.results.md").read_text().replace("(map.html)", "(index.html)")
